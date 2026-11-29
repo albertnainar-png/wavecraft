@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const base = (process.env.ACESTEP_API_URL || "").replace(/\\/+$/, "");
+  const base = (process.env.ACESTEP_API_URL || "").replace(/\/+$/, "");
   const model = process.env.ACESTEP_MODEL || "acestep-v15-turbo";
 
   if (!base) {
