@@ -1,6 +1,17 @@
 name: Build Android APK
 
 on:
+  push:
+    branches:
+      - feature/ace-step-hybrid
+    paths:
+      - ".github/workflows/android-apk.yml"
+      - "package.json"
+      - "package-lock.json"
+      - "capacitor.config.*"
+      - "app/**"
+      - "src/**"
+      - "public/**"
   workflow_dispatch:
     inputs:
       app_url:
@@ -14,7 +25,7 @@ jobs:
     steps:
       - name: Validate app URL
         env:
-          APP_URL: ${{ inputs.app_url }}
+          APP_URL: ${{ inputs.app_url || 'https://alberts-ai-song-studio.onrender.com' }}
         shell: bash
         run: |
           case "$APP_URL" in
@@ -36,7 +47,7 @@ jobs:
 
       - name: Create and sync Android project
         env:
-          CAPACITOR_SERVER_URL: ${{ inputs.app_url }}
+          CAPACITOR_SERVER_URL: ${{ inputs.app_url || 'https://alberts-ai-song-studio.onrender.com' }}
         run: |
           npx cap add android
           npx cap sync android
